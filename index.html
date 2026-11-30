@@ -546,7 +546,6 @@
       overflow: hidden;
     }
 
-    /* CORRECTIF 2 : Transition fluide accélérée GPU compatible Snapchat/WebView */
     .tablet-image-container img {
       margin: 0 auto;
       display: block;
@@ -679,6 +678,81 @@
     .card-link:hover {
       gap: 0.6rem;
       color: var(--burgundy-chic);
+    }
+
+    /* =========================================
+       PROJET SUR MESURE (FINEXIA)
+       ========================================= */
+    .projet-sur-mesure {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid var(--gold-champagne);
+      margin-top: 3rem;
+    }
+
+    .projet-sur-mesure h3 {
+      font-family: var(--font-title);
+      font-size: 1.8rem;
+      color: var(--burgundy-deep);
+      margin-bottom: 1rem;
+    }
+
+    .projet-sur-mesure .card-tag {
+      background-color: var(--burgundy-chic);
+      color: var(--gold-champagne);
+    }
+
+    .projet-video {
+      width: 100%;
+      max-width: 100%;
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+      background: #000;
+    }
+
+    .projet-mockup {
+      width: 100%;
+      max-width: 100%;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      margin-bottom: 1.5rem;
+    }
+
+    .projet-mockup:hover {
+      transform: scale(1.02);
+    }
+
+    .projet-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 1rem;
+      background: var(--bg-ivory);
+      border-radius: 12px;
+      border-left: 3px solid var(--gold-champagne);
+    }
+
+    .feature-item strong {
+      display: block;
+      color: var(--burgundy-deep);
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item span {
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.4;
     }
 
     /* =========================================
@@ -1396,6 +1470,14 @@
       .drawer-cards {
         grid-template-columns: 1fr;
       }
+
+      .projet-sur-mesure {
+        padding: 1.5rem;
+      }
+
+      .projet-features {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1514,8 +1596,9 @@
   <!-- RÉALISATIONS -->
   <section class="section" id="realisations">
     <div class="container">
+      <!-- MES PLATEFORMES OFFICIELLES -->
       <div style="text-align: center; margin-bottom: 3rem;">
-        <span class="gold-subtitle">Projets en ligne</span>
+        <span class="gold-subtitle">Mes Plateformes Officielles</span>
         <h2 class="section-title">Mes 2 Sites Officiels en Ligne</h2>
         <p class="section-subtitle" style="margin: 0 auto;">Deux univers digitaux conçus pour offrir une expérience claire, fluide et agréable sur mobile comme sur ordinateur.</p>
       </div>
@@ -1544,6 +1627,61 @@
             <a href="https://oceane-guides.vercel.app/" class="card-link" target="_blank" rel="noopener">Visiter l'application ↗</a>
           </div>
         </div>
+      </div>
+
+      <!-- SOLUTIONS & APPLICATIONS SUR MESURE -->
+      <div style="text-align: center; margin-top: 5rem; margin-bottom: 3rem;">
+        <span class="gold-subtitle">Solutions & Applications Sur Mesure</span>
+        <h2 class="section-title">Applications Privées pour Clients</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">Découvrez des projets confidentiels conçus sur mesure pour répondre aux besoins spécifiques de commerçants et entrepreneurs.</p>
+      </div>
+
+      <!-- PROJET FINEXIA -->
+      <div class="projet-sur-mesure">
+        <span class="card-tag">Application Web & Mobile (PWA) • Gestion & Trésorerie</span>
+        <h3>FINEXIA — Suivi d'Avances & Échéanciers</h3>
+        
+        <!-- Vidéo de démonstration -->
+        <video class="projet-video" controls playsinline poster="mockup-finexia.jpeg">
+          <source src="demo-finexia.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la lecture de vidéos.
+        </video>
+        
+        <!-- Maquette produit cliquable -->
+        <img src="mockup-finexia.jpeg" alt="Maquette FINEXIA" class="projet-mockup" onclick="this.requestFullscreen()">
+        
+        <p>Conception d'un cahier de gestion privé et sécurisé permettant aux commerçants et entrepreneurs de suivre leurs avances de trésorerie en FCFA, automatiser leurs échéanciers et fluidifier le recouvrement.</p>
+        
+        <!-- Points forts -->
+        <div class="projet-features">
+          <div class="feature-item">
+            <div>
+              <strong>🔒 Accès 100 % privé</strong>
+              <span>Authentification sécurisée et base de données chiffrée.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div>
+              <strong>💰 Pilotage en FCFA</strong>
+              <span>Capital engagé, rendement, encaissements et taux de recouvrement.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div>
+              <strong>💳 Règlements échelonnés</strong>
+              <span>Suivi des paiements Wave, Orange Money, Espèces et Virement.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div>
+              <strong>📱 Relance WhatsApp en 1 clic</strong>
+              <span>Messages pré-remplis et export comptable CSV.</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bouton d'action -->
+        <a href="https://wa.me/221777689603?text=Bonjour%2C%20j'ai%20vu%20le%20projet%20FINEXIA%20sur%20votre%20portfolio%20et%20j'aimerais%20une%20application%20similaire." class="cta-btn" style="width: 100%; margin-top: 1.5rem;">Demander une application similaire →</a>
       </div>
     </div>
   </section>
@@ -1928,7 +2066,6 @@
         if (!slideImage || isAnimating) return;
         isAnimating = true;
         
-        // Animation de sortie (pivot léger + zoom + fondu)
         slideImage.classList.remove('slide-enter');
         slideImage.classList.add('slide-exit');
         
@@ -1942,7 +2079,6 @@
           slideImage.classList.remove('slide-exit');
           slideImage.classList.add('slide-ready');
           
-          // Force reflow pour les WebView
           void slideImage.offsetWidth;
           
           setTimeout(() => {
@@ -2047,7 +2183,7 @@
       playConversation();
 
       // ==========================================
-      // CORRECTIF 1 : Menu Mobile 100% compatible Snapchat/WebView
+      // Menu Mobile 100% compatible Snapchat/WebView
       // ==========================================
       const menuBtn = document.getElementById('menuBtn');
       const closeMenuBtn = document.getElementById('closeMenuBtn');
@@ -2062,7 +2198,6 @@
 
       function closeMenu() {
         if (mobileDrawer) mobileDrawer.classList.remove('active');
-        // CORRECTIF : retirer overflow sur body ET html
         document.body.style.overflow = 'auto';
         document.documentElement.style.overflow = 'auto';
       }
@@ -2070,17 +2205,14 @@
       if (menuBtn) menuBtn.addEventListener('click', openMenu);
       if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
 
-      // CORRECTIF 1 : Navigation fluide avec window.scrollTo (compatible Snapchat)
       drawerLinks.forEach(link => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
           const targetId = link.getAttribute('href');
           const targetSection = document.querySelector(targetId);
           
-          // 1. Fermer immédiatement le menu et retirer overflow: hidden
           closeMenu();
           
-          // 2. Attendre 50ms puis calculer la position et défiler
           setTimeout(() => {
             if (targetSection) {
               const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - 80;
@@ -2111,16 +2243,13 @@
       });
     }
 
-    // Initialisation principale sur DOMContentLoaded
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initApp);
     } else {
       initApp();
     }
 
-    // CORRECTIF 2 : Secours sur window.load pour WebView Snapchat/Instagram/TikTok
     window.addEventListener('load', () => {
-      // Vérifie si l'horloge est encore à --:-- (script principal non exécuté)
       const timeElements = document.querySelectorAll('.dakar-time');
       let needsInit = false;
       timeElements.forEach(el => {
@@ -2134,4 +2263,4 @@
     });
   </script>
 </body>
-  </html>
+</html>
