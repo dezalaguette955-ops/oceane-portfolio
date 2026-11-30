@@ -190,6 +190,7 @@
       width: 100%;
       background-color: rgba(250, 247, 245, 0.98);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 900;
       border-bottom: 1px solid rgba(109, 26, 54, 0.08);
       padding: 0.8rem 0;
@@ -208,6 +209,7 @@
       max-width: 360px;
       object-fit: contain;
       transform: scale(1.15);
+      -webkit-transform: scale(1.15);
       transform-origin: left center;
     }
 
@@ -248,6 +250,7 @@
       background-color: var(--burgundy-deep);
       z-index: 1000;
       transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      -webkit-transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
       display: flex;
       flex-direction: column;
       padding: 2rem 1.5rem;
@@ -403,6 +406,7 @@
     .tablet-wrapper {
       display: flex;
       justify-content: center;
+      -webkit-perspective: 1200px;
       perspective: 1200px;
     }
 
@@ -413,13 +417,16 @@
       border-radius: 28px;
       padding: 14px;
       transform: perspective(1200px) rotateY(-14deg) rotateX(5deg) rotateZ(-1.5deg);
+      -webkit-transform: perspective(1200px) rotateY(-14deg) rotateX(5deg) rotateZ(-1.5deg);
       transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      -webkit-transition: -webkit-transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow: 
         10px 14px 0px #B58B3F,
         12px 16px 0px #8C6625,
         30px 40px 70px rgba(26, 10, 15, 0.28);
       position: relative;
       animation: tablet-float 6s ease-in-out infinite;
+      -webkit-animation: tablet-float 6s ease-in-out infinite;
     }
 
     @keyframes tablet-float {
@@ -427,9 +434,16 @@
       50% { transform: perspective(1200px) rotateY(-14deg) rotateX(5deg) rotateZ(-1.5deg) translateY(-10px); }
     }
 
+    @-webkit-keyframes tablet-float {
+      0%, 100% { -webkit-transform: perspective(1200px) rotateY(-14deg) rotateX(5deg) rotateZ(-1.5deg) translateY(0); }
+      50% { -webkit-transform: perspective(1200px) rotateY(-14deg) rotateX(5deg) rotateZ(-1.5deg) translateY(-10px); }
+    }
+
     .tablet-mockup:hover {
       animation-play-state: paused;
+      -webkit-animation-play-state: paused;
       transform: perspective(1200px) rotateY(-8deg) rotateX(2deg) rotateZ(0deg);
+      -webkit-transform: perspective(1200px) rotateY(-8deg) rotateX(2deg) rotateZ(0deg);
     }
 
     .tablet-mockup::before {
@@ -461,6 +475,7 @@
       top: 50%;
       left: 4px;
       transform: translateY(-50%);
+      -webkit-transform: translateY(-50%);
       width: 8px;
       height: 8px;
       background: #1a1a1a;
@@ -526,32 +541,42 @@
       background: #f5f5f5;
       padding: 1rem;
       position: relative;
-      perspective: 1000px;
+      -webkit-perspective: 800px;
+      perspective: 800px;
       overflow: hidden;
     }
 
+    /* CORRECTIF 2 : Transition fluide accélérée GPU compatible Snapchat/WebView */
     .tablet-image-container img {
       margin: 0 auto;
       display: block;
       max-width: 100%;
       max-height: 360px;
       object-fit: contain;
-      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+      -webkit-transition: -webkit-transform 0.55s ease, opacity 0.45s ease;
+      transition: transform 0.55s ease, opacity 0.45s ease;
+      -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
     }
 
     .tablet-image-container img.slide-exit {
-      transform: rotateY(-90deg);
+      -webkit-transform: perspective(800px) rotateY(-35deg) translateZ(0) scale(0.92);
+      transform: perspective(800px) rotateY(-35deg) translateZ(0) scale(0.92);
       opacity: 0;
     }
 
     .tablet-image-container img.slide-enter {
-      transform: rotateY(0deg);
+      -webkit-transform: perspective(800px) rotateY(0deg) translateZ(0) scale(1);
+      transform: perspective(800px) rotateY(0deg) translateZ(0) scale(1);
       opacity: 1;
     }
 
     .tablet-image-container img.slide-ready {
-      transform: rotateY(90deg);
+      -webkit-transform: perspective(800px) rotateY(35deg) translateZ(0) scale(0.92);
+      transform: perspective(800px) rotateY(35deg) translateZ(0) scale(0.92);
       opacity: 0;
     }
 
@@ -578,10 +603,12 @@
       border: 1px solid rgba(197, 160, 89, 0.3);
       overflow: hidden;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
+      -webkit-transition: -webkit-transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .card:hover {
       transform: translateY(-5px);
+      -webkit-transform: translateY(-5px);
       box-shadow: 0 15px 40px rgba(109, 26, 54, 0.12);
     }
 
@@ -596,10 +623,12 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.5s ease;
+      -webkit-transition: -webkit-transform 0.5s ease;
     }
 
     .card:hover .card-img-wrapper img {
       transform: scale(1.05);
+      -webkit-transform: scale(1.05);
     }
 
     .card-body {
@@ -684,10 +713,12 @@
       box-shadow: 0 8px 24px rgba(42, 10, 20, 0.08);
       border: 1px solid rgba(197, 160, 89, 0.2);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
+      -webkit-transition: -webkit-transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .methode-floating-card:hover {
       transform: translateY(-4px);
+      -webkit-transform: translateY(-4px);
       box-shadow: 0 12px 32px rgba(42, 10, 20, 0.12);
     }
 
@@ -849,6 +880,7 @@
       min-height: 340px;
       max-height: 400px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="%23d1c7bd" fill-opacity="0.2"><path d="M0 0h100v100H0z"/></g></svg>');
       position: relative;
     }
@@ -906,6 +938,7 @@
       background-color: #888;
       border-radius: 50%;
       animation: typing-dot 1.4s infinite ease-in-out both;
+      -webkit-animation: typing-dot 1.4s infinite ease-in-out both;
     }
 
     .wa-typing span:nth-child(1) { animation-delay: -0.32s; }
@@ -914,6 +947,11 @@
     @keyframes typing-dot {
       0%, 80%, 100% { transform: scale(0); }
       40% { transform: scale(1); }
+    }
+
+    @-webkit-keyframes typing-dot {
+      0%, 80%, 100% { -webkit-transform: scale(0); }
+      40% { -webkit-transform: scale(1); }
     }
 
     /* =========================================
@@ -988,7 +1026,6 @@
       position: relative;
     }
 
-    /* CORRECTION 1 : Badge en flux normal, pas en absolute */
     .formule-card .badge-popular {
       display: inline-flex;
       align-items: center;
@@ -1038,6 +1075,7 @@
       border: 1px solid rgba(197, 160, 89, 0.2);
       overflow: hidden;
       transition: box-shadow 0.3s ease;
+      -webkit-transition: box-shadow 0.3s ease;
     }
 
     .faq-item:hover {
@@ -1060,16 +1098,19 @@
       font-size: 1.5rem;
       color: var(--gold-champagne);
       transition: transform 0.3s ease;
+      -webkit-transition: -webkit-transform 0.3s ease;
     }
 
     .faq-item.active .faq-question::after {
       transform: rotate(45deg);
+      -webkit-transform: rotate(45deg);
     }
 
     .faq-answer {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.4s ease, padding 0.4s ease;
+      -webkit-transition: max-height 0.4s ease, padding 0.4s ease;
       padding: 0 1.5rem;
       color: #555;
       font-size: 0.95rem;
@@ -1137,6 +1178,7 @@
       padding: 1.2rem;
       text-align: center;
       transition: all 0.3s ease;
+      -webkit-transition: all 0.3s ease;
     }
 
     .contact-card:hover {
@@ -1157,6 +1199,7 @@
       margin-bottom: 0.5rem;
       font-weight: 700;
       transition: color 0.3s ease;
+      -webkit-transition: color 0.3s ease;
     }
 
     .contact-card-value {
@@ -1164,6 +1207,7 @@
       font-weight: 600;
       font-size: 0.95rem;
       transition: color 0.3s ease;
+      -webkit-transition: color 0.3s ease;
     }
 
     .footer {
@@ -1189,6 +1233,7 @@
       max-width: 180px;
       object-fit: contain;
       filter: brightness(0) invert(1);
+      -webkit-filter: brightness(0) invert(1);
     }
 
     .footer-links {
@@ -1232,6 +1277,12 @@
       100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
 
+    @-webkit-keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
     .pulse-dot {
       display: inline-block;
       width: 8px;
@@ -1240,6 +1291,7 @@
       border-radius: 50%;
       margin-right: 6px;
       animation: pulse-green 2s infinite;
+      -webkit-animation: pulse-green 2s infinite;
       flex-shrink: 0;
     }
 
@@ -1825,7 +1877,10 @@
   </footer>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    // ==========================================
+    // Initialisation principale (DOMContentLoaded + secours load pour WebView/Snapchat)
+    // ==========================================
+    function initApp() {
       
       // ==========================================
       // Fonction 1 : Horloge Dakar (GMT/UTC+0)
@@ -1845,7 +1900,7 @@
       setInterval(updateDakarTime, 10000);
 
       // ==========================================
-      // Fonction 2 : Carrousel Tablette avec animation cube 3D
+      // Fonction 2 : Carrousel Tablette (compatible Snapchat/WebView)
       // ==========================================
       const slides = [
         { num: "01 / 10", type: "Identité officielle", name: "Studio Digital Oceane", img: "logo-horizontal.png" },
@@ -1873,6 +1928,7 @@
         if (!slideImage || isAnimating) return;
         isAnimating = true;
         
+        // Animation de sortie (pivot léger + zoom + fondu)
         slideImage.classList.remove('slide-enter');
         slideImage.classList.add('slide-exit');
         
@@ -1886,6 +1942,7 @@
           slideImage.classList.remove('slide-exit');
           slideImage.classList.add('slide-ready');
           
+          // Force reflow pour les WebView
           void slideImage.offsetWidth;
           
           setTimeout(() => {
@@ -1893,7 +1950,7 @@
             slideImage.classList.add('slide-enter');
             isAnimating = false;
           }, 50);
-        }, 650);
+        }, 550);
       }
 
       function nextSlide() {
@@ -1990,7 +2047,7 @@
       playConversation();
 
       // ==========================================
-      // Menu Mobile avec navigation fluide
+      // CORRECTIF 1 : Menu Mobile 100% compatible Snapchat/WebView
       // ==========================================
       const menuBtn = document.getElementById('menuBtn');
       const closeMenuBtn = document.getElementById('closeMenuBtn');
@@ -2000,32 +2057,39 @@
       function openMenu() {
         if (mobileDrawer) mobileDrawer.classList.add('active');
         document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
       }
 
       function closeMenu() {
         if (mobileDrawer) mobileDrawer.classList.remove('active');
-        document.body.style.overflow = '';
+        // CORRECTIF : retirer overflow sur body ET html
+        document.body.style.overflow = 'auto';
+        document.documentElement.style.overflow = 'auto';
       }
 
       if (menuBtn) menuBtn.addEventListener('click', openMenu);
       if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
 
-      // CORRECTION 2 : Navigation fluide avec scrollIntoView
+      // CORRECTIF 1 : Navigation fluide avec window.scrollTo (compatible Snapchat)
       drawerLinks.forEach(link => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
           const targetId = link.getAttribute('href');
           const targetSection = document.querySelector(targetId);
           
-          // Fermer le menu
+          // 1. Fermer immédiatement le menu et retirer overflow: hidden
           closeMenu();
           
-          // Défiler en douceur vers la section
-          if (targetSection) {
-            setTimeout(() => {
-              targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 300);
-          }
+          // 2. Attendre 50ms puis calculer la position et défiler
+          setTimeout(() => {
+            if (targetSection) {
+              const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - 80;
+              window.scrollTo({
+                top: targetPosition,
+                behavior: 'auto'
+              });
+            }
+          }, 50);
         });
       });
 
@@ -2045,7 +2109,29 @@
           });
         }
       });
+    }
+
+    // Initialisation principale sur DOMContentLoaded
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+
+    // CORRECTIF 2 : Secours sur window.load pour WebView Snapchat/Instagram/TikTok
+    window.addEventListener('load', () => {
+      // Vérifie si l'horloge est encore à --:-- (script principal non exécuté)
+      const timeElements = document.querySelectorAll('.dakar-time');
+      let needsInit = false;
+      timeElements.forEach(el => {
+        if (el.textContent.indexOf('--:--') !== -1) {
+          needsInit = true;
+        }
+      });
+      if (needsInit) {
+        initApp();
+      }
     });
   </script>
 </body>
-</html>
+  </html>
