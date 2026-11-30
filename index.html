@@ -125,13 +125,60 @@
       .glass-badge{font-size:.56rem;padding:8px 9px}
     }
     @media(prefers-reduced-motion:reduce){.tablet{transition:none!important}}
+
+    /* Corrections demandées : identité éditoriale et tablette Samsung paysage */
+    .header-inner{display:flex;align-items:center;gap:14px;justify-content:space-between}
+    .brand-lockup{display:flex;align-items:center;gap:14px;flex:0 0 auto;min-width:0}
+    .brand-mark{width:62px;height:62px;object-fit:cover;object-position:50% 28%;transform:scale(1.35);border-radius:12px;overflow:hidden;flex:0 0 62px}
+    .brand-copy{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.15}
+    .brand-name{font-family:var(--serif);font-size:22px;font-weight:700;color:#6D1A36;white-space:nowrap;letter-spacing:-.025em}
+    .brand-subtitle{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C5A059;white-space:nowrap}
+    .header-inner .nav{flex:1;min-width:0}
+    .tablet{width:100%;max-width:580px;aspect-ratio:1.48/1;height:auto;padding:8px;border:1px solid #B58B3F;border-radius:32px;background:linear-gradient(145deg,#E8CA8B,#B58B3F,#E8CA8B);box-shadow:0 35px 70px -15px rgba(26,10,15,.28),inset 0 1px 2px rgba(255,255,255,.95);transform:none;}
+    .tablet:hover{transform:translateY(-3px);box-shadow:0 35px 70px -15px rgba(26,10,15,.28),inset 0 1px 2px rgba(255,255,255,.95)}
+    .tablet-bezel{height:100%;padding:0;border:10px solid #121212;border-radius:24px;background:#121212;position:relative;overflow:hidden}
+    .tablet-screen{height:100%;border-radius:13px;background:#FAF7F5;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:visible;position:relative}
+    .tablet-screen:after{display:none}
+    .tablet-camera{top:-8px;width:5px;height:5px;z-index:8;background:radial-gradient(circle at 35% 30%,#64748b,#101827 68%);border:1px solid #444}
+    .tablet-button{height:44px;width:5px;z-index:3;background:linear-gradient(90deg,#8F6B29,#F2D99E,#A77D38);box-shadow:0 0 1px rgba(0,0,0,.55)}
+    .tablet-volume{left:-5px;top:24%}.tablet-power{right:-5px;top:18%;height:34px}
+    .slide-info{position:relative;z-index:4;display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:10px;min-height:48px;padding:8px 13px;background:#fff;border-bottom:1px solid rgba(109,26,54,.12)}
+    .slide-count{font-size:.68rem;min-width:48px;white-space:nowrap}
+    .slide-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:99px;background:#eaf7ef;color:#24784e;font-size:.58rem;font-weight:800;white-space:nowrap}
+    .slide-project{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--serif);font-size:.86rem;font-weight:700;color:#6D1A36;text-align:right}
+    .slide-stage{position:relative;inset:auto;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:5px 8px;background:#FAF7F5;overflow:hidden}
+    .slide-stage img,.slide-stage img.logo-slide{display:block;width:min(100%,360px);height:min(100%,360px);max-height:360px;aspect-ratio:1/1;object-fit:contain;object-position:center;padding:0;margin:0 auto;background:#FAF7F5}
+    .slide-caption{display:none}
+    .tablet-controls{position:relative;inset:auto;transform:none;display:flex;justify-content:center;gap:13px;min-height:40px;padding:3px 0 5px;background:#FAF7F5;z-index:5}
+    .tablet-controls button{width:30px;height:30px;min-width:30px;min-height:30px}
+    .glass-badge{display:none}
+    .hero-visual{min-height:0;padding:24px 0;overflow:visible}
+    @media(max-width:1050px){.header-inner{display:flex;gap:10px}.brand-name{font-size:19px}.brand-subtitle{font-size:10px}.header-inner .nav{gap:10px}.tablet{max-width:580px}}
+    @media(max-width:680px){
+      .site-header{min-height:96px;height:auto;padding:9px 0}
+      .header-inner{display:grid;grid-template-columns:minmax(0,1fr) 30px auto;gap:8px}
+      .brand-lockup{gap:10px}.brand-mark{width:54px;height:54px;flex-basis:54px}
+      .brand-name{font-size:clamp(14px,4vw,19px);white-space:normal;line-height:1.05}
+      .brand-subtitle{font-size:9px;letter-spacing:.08em;white-space:normal;line-height:1.25}
+      .header-inner .nav{display:none;position:absolute;top:100%;left:0;right:0;min-width:0;padding:20px;background:#fff;box-shadow:0 15px 30px rgba(0,0,0,.08);flex-direction:column;gap:18px}
+      .header-inner .nav.open{display:flex}
+      .hero-visual{padding:18px 0 30px;max-width:100%}
+      .tablet{width:100%;max-width:580px;aspect-ratio:1.35/1;transform:none}
+      .tablet:hover{transform:translateY(-2px)}
+      .slide-info{grid-template-columns:auto auto minmax(0,1fr);gap:6px;padding:6px 8px;min-height:42px}
+      .slide-status{font-size:.5rem;padding:4px 6px}.slide-project{font-size:.72rem}
+      .slide-stage img,.slide-stage img.logo-slide{width:min(100%,360px);height:min(100%,360px);max-height:360px}
+      .menu-toggle{display:block}
+      .header-inner>.btn{max-width:145px;padding:10px 11px;font-size:.64rem;white-space:normal;line-height:1.25}
+    }
+    @media(max-width:390px){.brand-lockup{gap:8px}.brand-mark{width:48px;height:48px;flex-basis:48px}.brand-name{font-size:14px}.brand-subtitle{font-size:8px}.header-inner>.btn{max-width:112px;font-size:.58rem;padding:8px 9px}.tablet{aspect-ratio:1.2/1}.slide-project{font-size:.64rem}}
   </style>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a href="#accueil" aria-label="Accueil Studio Digital Oceane Deza Laguette"><img class="brand-logo" src="Logo.png" width="135" height="88" alt="Logo Studio Digital Oceane Deza Laguette"></a>
+    <a class="brand-lockup" href="#accueil" aria-label="Accueil Studio Digital Oceane Deza Laguette"><img class="brand-mark" src="Logo.png" width="62" height="62" alt="Monogramme ODL"><span class="brand-copy"><span class="brand-name">OCEANE DEZA LAGUETTE</span><span class="brand-subtitle">STUDIO DIGITAL &amp; APPS MOBILES</span></span></a>
     <nav class="nav" id="main-nav" aria-label="Navigation principale">
       <a href="#realisations">Réalisations</a><a href="#demos">Démos</a><a href="#formules">Formules</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
@@ -149,18 +196,17 @@
       <p>Je transforme vos idées en expériences digitales élégantes et simples à utiliser : applications installables sur Android et iPhone, plateformes web et outils adaptés à votre activité.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/221777689603?text=Bonjour%20Oceane%2C%20je%20souhaite%20discuter%20de%20mon%20projet." target="_blank" rel="noopener">Discuter sur WhatsApp ↗</a><a class="btn btn-light" href="#realisations">Voir mes réalisations ↗</a></div>
     </div>
-    <div class="hero-visual" aria-label="Aperçu des réalisations dans une tablette iPad Pro interactive">
+    <div class="hero-visual" aria-label="Aperçu des réalisations dans une tablette Samsung Galaxy Tab Ultra interactive">
       <div class="hero-orb"></div>
-      <div class="glass-badge badge-design"><b>✦</b> Design &amp; expérience</div>
       <div class="tablet" id="portfolio-tablet">
-        <span class="tablet-button tablet-volume"></span><span class="tablet-button tablet-power"></span>
+        <span class="tablet-button tablet-volume" aria-hidden="true"></span><span class="tablet-button tablet-power" aria-hidden="true"></span>
         <div class="tablet-bezel"><div class="tablet-screen">
           <span class="tablet-camera" aria-hidden="true"></span>
-          <div class="slide-stage" id="slide-stage"><img id="phone-slide" class="logo-slide" src="Logo.png" width="480" height="360" alt="Logo officiel Oceane Deza Laguette" fetchpriority="high"><div class="slide-caption" id="slide-caption">Identité — Studio Digital Oceane</div></div>
-          <div class="tablet-controls" aria-label="Commandes du carrousel"><button type="button" id="slide-prev" aria-label="Visuel précédent">←</button><span class="slide-count" id="slide-count" aria-live="polite" aria-atomic="true">01 / 10</span><button type="button" id="slide-next" aria-label="Visuel suivant">→</button></div>
+          <div class="slide-info" aria-live="polite"><span class="slide-count" id="slide-count">01 / 10</span><span class="slide-status" id="slide-status">Identité officielle</span><span class="slide-project" id="slide-project">Studio Digital Oceane</span></div>
+          <div class="slide-stage" id="slide-stage"><img id="phone-slide" class="logo-slide" src="Logo.png" width="360" height="360" alt="Logo officiel Oceane Deza Laguette" fetchpriority="high"></div>
+          <div class="tablet-controls" aria-label="Commandes du carrousel"><button type="button" id="slide-prev" aria-label="Visuel précédent">←</button><button type="button" id="slide-next" aria-label="Visuel suivant">→</button></div>
         </div></div>
       </div>
-      <div class="glass-badge badge-solutions"><b>✦</b> Solutions digitales sur mesure</div>
     </div>
   </div>
 </section>
@@ -236,20 +282,20 @@
 (()=>{
  "use strict";
  const slides=[
-  {src:"Logo.png",alt:"Logo officiel Oceane Deza Laguette",caption:"Identité — Studio Digital Oceane",logo:true},
-  {src:"noir-eclat.png.jpeg",alt:"Noir Éclat Marketplace",caption:"Site officiel — Noir Éclat Marketplace"},
-  {src:"oceane-guides.png.jpeg",alt:"Oceane Guides",caption:"Site officiel — Oceane Guides"},
-  {src:"demo-salon.png.jpeg",alt:"Belle & Radieuse Institut",caption:"Démo — Belle & Radieuse Institut"},
-  {src:"demo-resto.png.jpeg",alt:"Dakar Grill & Livraison",caption:"Démo — Dakar Grill & Livraison"},
-  {src:"demo-caisse.png.jpeg",alt:"Quincaillerie Diop & Fils",caption:"Démo — Quincaillerie Diop & Fils"},
-  {src:"demo-tontine.png.jpeg",alt:"Tontine Solidaires Dakar",caption:"Démo — Tontine Solidaires Dakar"},
-  {src:"demo-pressing.png.jpeg",alt:"Éclat Pressing Dakar",caption:"Démo — Éclat Pressing Dakar"},
-  {src:"demo-immo.png.jpeg",alt:"Teranga Immo Dakar",caption:"Démo — Teranga Immo Dakar"},
-  {src:"demo-auto.png.jpeg",alt:"Teranga Auto Location",caption:"Démo — Teranga Auto Location"}
+  {src:"Logo.png",alt:"Logo officiel Oceane Deza Laguette",name:"Studio Digital Oceane",status:"Identité officielle",logo:true},
+  {src:"noir-eclat.png.jpeg",alt:"Noir Éclat Marketplace",name:"Noir Éclat Marketplace",status:"Site officiel en ligne"},
+  {src:"oceane-guides.png.jpeg",alt:"Oceane Guides",name:"Oceane Guides",status:"Site officiel en ligne"},
+  {src:"demo-salon.png.jpeg",alt:"Belle & Radieuse Institut",name:"Belle & Radieuse Institut",status:"Démonstration interactive"},
+  {src:"demo-resto.png.jpeg",alt:"Dakar Grill & Livraison",name:"Dakar Grill & Livraison",status:"Démonstration interactive"},
+  {src:"demo-caisse.png.jpeg",alt:"Quincaillerie Diop & Fils",name:"Quincaillerie Diop & Fils",status:"Démonstration interactive"},
+  {src:"demo-tontine.png.jpeg",alt:"Tontine Solidaires Dakar",name:"Tontine Solidaires Dakar",status:"Démonstration interactive"},
+  {src:"demo-pressing.png.jpeg",alt:"Éclat Pressing Dakar",name:"Éclat Pressing Dakar",status:"Démonstration interactive"},
+  {src:"demo-immo.png.jpeg",alt:"Teranga Immo Dakar",name:"Teranga Immo Dakar",status:"Démonstration interactive"},
+  {src:"demo-auto.png.jpeg",alt:"Teranga Auto Location",name:"Teranga Auto Location",status:"Démonstration interactive"}
  ];
- const $=s=>document.querySelector(s),img=$("#phone-slide"),caption=$("#slide-caption"),count=$("#slide-count"),stage=$("#slide-stage"),phone=stage.closest(".tablet");
+ const $=s=>document.querySelector(s),img=$("#phone-slide"),count=$("#slide-count"),status=$("#slide-status"),project=$("#slide-project"),stage=$("#slide-stage"),phone=$("#portfolio-tablet");
  let index=0,timer=null,hoverPaused=false,focusPaused=false;
- function show(n){index=(n+slides.length)%slides.length;const item=slides[index];img.src=item.src;img.alt=item.alt;img.classList.toggle("logo-slide",!!item.logo);caption.textContent=item.caption;count.textContent=String(index+1).padStart(2,"0")+" / 10";}
+ function show(n){index=(n+slides.length)%slides.length;const item=slides[index];img.src=item.src;img.alt=item.alt;img.classList.toggle("logo-slide",!!item.logo);status.textContent=item.status;project.textContent=item.name;count.textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");}
  function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
  function play(){stop();if(document.hidden||hoverPaused||focusPaused||matchMedia("(prefers-reduced-motion: reduce)").matches)return;timer=setInterval(()=>show(index+1),3000);}
  $("#slide-prev").addEventListener("click",()=>{show(index-1);play()});
@@ -261,7 +307,7 @@
  let touchX=null;phone.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX},{passive:true});phone.addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45){show(index+(dx<0?1:-1));play()}touchX=null},{passive:true});
  show(0);play();
  document.querySelectorAll(".demo-wa").forEach(a=>{a.href="https://wa.me/221777689603?text="+encodeURIComponent("Bonjour Oceane, je souhaite tester la démonstration : "+a.dataset.app+".");a.target="_blank";a.rel="noopener noreferrer"});
- const clock=$("#dakar-time");function updateClock(){const value=new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Dakar",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());clock.textContent="Il est "+value+" à Dakar"}updateClock();setInterval(updateClock,15000);
+ function updateDakarTime() { const now = new Date(); const h = String(now.getUTCHours()).padStart(2, '0'); const m = String(now.getUTCMinutes()).padStart(2, '0'); document.getElementById('dakar-time').textContent = '● Il est ' + h + ':' + m + ' à Dakar'; } updateDakarTime(); setInterval(updateDakarTime, 30000);
  $("#year").textContent=String(new Date().getFullYear());
  const toggle=$("#menu-toggle"),nav=$("#main-nav");function closeMenu(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Ouvrir le menu");toggle.textContent="☰"}
  toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");toggle.textContent=open?"×":"☰"});
