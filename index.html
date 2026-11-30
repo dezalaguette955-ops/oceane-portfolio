@@ -201,27 +201,11 @@
       justify-content: space-between;
     }
 
-    /* AJUSTEMENT 1 & 5 : Logo horizontal avec texte en dessous */
-    .logo-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     .logo-img {
-      height: 44px;
+      height: 64px;
       width: auto;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .logo-subtitle {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.2px;
-      color: #9E7B34;
-      text-transform: uppercase;
-      margin-top: 2px;
+      max-width: 280px;
+      object-fit: contain;
     }
 
     .desktop-nav {
@@ -363,7 +347,7 @@
     }
 
     /* =========================================
-       HERO SECTION & 3D TABLET
+       HERO SECTION & 3D TABLET ULTRA-RÉALISTE
        ========================================= */
     .hero {
       padding-top: 8rem;
@@ -422,13 +406,44 @@
     .tablet-mockup {
       max-width: 560px;
       width: 100%;
-      background: #121212;
-      border: 10px solid var(--gold-champagne);
-      border-radius: 24px;
-      padding: 12px;
-      transform: rotateY(-8deg) rotateX(2deg);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.25), inset 0 0 15px rgba(255,255,255,0.1);
+      background: linear-gradient(145deg, #D4AF61 0%, #B58B3F 50%, #8C6625 100%);
+      border-radius: 28px;
+      padding: 14px;
+      transform: perspective(1200px) rotateY(-14deg) rotateX(5deg) rotateZ(-1.5deg);
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 
+        10px 14px 0px #B58B3F,
+        12px 16px 0px #8C6625,
+        30px 40px 70px rgba(26, 10, 15, 0.28);
       position: relative;
+    }
+
+    .tablet-mockup:hover {
+      transform: perspective(1200px) rotateY(-8deg) rotateX(2deg) rotateZ(0deg);
+    }
+
+    .tablet-mockup::before {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 80px;
+      width: 4px;
+      height: 50px;
+      background: linear-gradient(180deg, #D4AF61, #8C6625);
+      border-radius: 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .tablet-mockup::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 150px;
+      width: 4px;
+      height: 35px;
+      background: linear-gradient(180deg, #D4AF61, #8C6625);
+      border-radius: 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .tablet-camera {
@@ -438,17 +453,31 @@
       transform: translateY(-50%);
       width: 8px;
       height: 8px;
-      background: #333;
+      background: #1a1a1a;
       border-radius: 50%;
-      border: 1px solid #555;
+      border: 1px solid #333;
       z-index: 10;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
     }
 
     .tablet-screen {
       background: var(--card-white);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       position: relative;
+      border: 2px solid #0a0a0a;
+    }
+
+    .tablet-screen::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 5;
     }
 
     .tablet-header-banner {
@@ -489,25 +518,14 @@
       position: relative;
     }
 
-    /* AJUSTEMENT 4 : Animation 3D fluide pour la tablette */
     .tablet-image-container img {
       margin: 0 auto;
       display: block;
       max-width: 100%;
       max-height: 360px;
       object-fit: contain;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
       transform-style: preserve-3d;
-    }
-
-    .tablet-image-container img.slide-exit {
-      transform: rotateY(90deg);
-      opacity: 0;
-    }
-
-    .tablet-image-container img.slide-enter {
-      transform: rotateY(0deg);
-      opacity: 1;
     }
 
     /* =========================================
@@ -608,7 +626,7 @@
     }
 
     /* =========================================
-       MÉTHODE DE TRAVAIL & WHATSAPP ANIMATION
+       MÉTHODE DE TRAVAIL AVEC CARTES FLOTTANTES
        ========================================= */
     .methode-section {
       background-color: var(--card-white);
@@ -616,16 +634,69 @@
 
     .methode-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 2rem;
       align-items: center;
+      position: relative;
+    }
+
+    .methode-cards-left,
+    .methode-cards-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .methode-floating-card {
+      background: var(--card-white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(42, 10, 20, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .methode-floating-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(42, 10, 20, 0.12);
+    }
+
+    .methode-floating-card .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .methode-floating-card h4 {
+      color: var(--burgundy-deep);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .methode-floating-card p {
+      color: #666;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .methode-floating-card .badge-validated {
+      display: inline-block;
+      background: #22C55E;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      margin-left: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .whatsapp-mockup {
       background: #e5ddd5;
       border-radius: var(--radius-lg);
       box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-      max-width: 360px;
+      max-width: 340px;
       margin: 0 auto;
       overflow: hidden;
       border: 8px solid var(--burgundy-deep);
@@ -687,14 +758,6 @@
       font-size: 0.9rem;
       line-height: 1.4;
       position: relative;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .wa-msg.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .wa-msg.received {
@@ -749,44 +812,6 @@
     @keyframes typing-dot {
       0%, 80%, 100% { transform: scale(0); }
       40% { transform: scale(1); }
-    }
-
-    .methode-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .methode-card {
-      background: var(--bg-ivory);
-      border: 2px solid var(--gold-champagne);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      text-align: center;
-      transition: transform 0.3s ease;
-    }
-
-    .methode-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .methode-card h3 {
-      color: var(--gold-champagne);
-      font-size: 1.8rem;
-      margin-bottom: 0.5rem;
-      font-family: var(--font-title);
-    }
-
-    .methode-card h4 {
-      color: var(--burgundy-deep);
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
-      font-weight: 700;
-    }
-
-    .methode-card p {
-      font-size: 0.85rem;
-      color: #555;
     }
 
     /* =========================================
@@ -1123,6 +1148,11 @@
         display: block;
       }
 
+      .logo-img {
+        height: 48px;
+        max-width: 200px;
+      }
+
       .hero-grid {
         grid-template-columns: 1fr;
         gap: 3rem;
@@ -1146,6 +1176,10 @@
         max-width: 400px;
       }
 
+      .tablet-mockup:hover {
+        transform: none;
+      }
+
       .section {
         padding: 3.5rem 0;
       }
@@ -1159,8 +1193,11 @@
         gap: 2.5rem;
       }
 
-      .methode-cards {
-        grid-template-columns: 1fr;
+      .methode-cards-left,
+      .methode-cards-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
       }
 
       .apropos-grid {
@@ -1219,6 +1256,11 @@
       .fondatrice-photo {
         max-width: 280px;
       }
+
+      .methode-cards-left,
+      .methode-cards-right {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -1227,10 +1269,7 @@
   <!-- HEADER -->
   <header class="header">
     <div class="container header-container">
-      <div class="logo-wrapper">
-        <img src="logo-horizontal.png" alt="Studio Digital Oceane" class="logo-img">
-        <span class="logo-subtitle">DEZA LAGUETTE • STUDIO DIGITAL</span>
-      </div>
+      <img src="logo-oceane.png" alt="Studio Digital Oceane" class="logo-img">
       
       <nav class="desktop-nav">
         <a href="#realisations">Réalisations</a>
@@ -1308,7 +1347,7 @@
                 </div>
               </div>
               <div class="tablet-image-container">
-                <img id="slide-image" src="Logo.png" alt="Aperçu du projet" class="slide-enter">
+                <img id="slide-image" src="logo-oceane.png" alt="Aperçu du projet">
               </div>
             </div>
           </div>
@@ -1455,6 +1494,19 @@
       </div>
 
       <div class="methode-layout">
+        <div class="methode-cards-left">
+          <div class="methode-floating-card">
+            <div class="card-icon">👤</div>
+            <h4>Votre interlocutrice unique</h4>
+            <p>Répond en moins d'1 h sur WhatsApp.</p>
+          </div>
+          <div class="methode-floating-card">
+            <div class="card-icon">📅</div>
+            <h4>Point d'avancement</h4>
+            <p>Aperçu en direct sur votre téléphone.</p>
+          </div>
+        </div>
+
         <div class="whatsapp-mockup">
           <div class="wa-header">
             <div class="wa-avatar">ODL</div>
@@ -1470,26 +1522,16 @@
           </div>
         </div>
 
-        <div class="methode-cards">
-          <div class="methode-card">
-            <h3>01</h3>
-            <h4>Interlocuteur unique</h4>
-            <p>Vous échangez directement avec la personne qui conçoit et réalise votre solution.</p>
+        <div class="methode-cards-right">
+          <div class="methode-floating-card">
+            <div class="card-icon">📄</div>
+            <h4>Plan de projet.pdf <span class="badge-validated">VALIDÉ</span></h4>
+            <p>Périmètre, délais & budget clairs.</p>
           </div>
-          <div class="methode-card">
-            <h3>02</h3>
-            <h4>Cadre écrit & contrat</h4>
-            <p>Le périmètre, les étapes et les engagements sont clarifiés avant le lancement.</p>
-          </div>
-          <div class="methode-card">
-            <h3>03</h3>
-            <h4>Suivi régulier</h4>
-            <p>Vous recevez des nouvelles et pouvez valider les avancées aux moments clés.</p>
-          </div>
-          <div class="methode-card">
-            <h3>04</h3>
-            <h4>Maquette = Application livrée</h4>
-            <p>Les écrans présentés sont pensés pour devenir la base concrète de votre application.</p>
+          <div class="methode-floating-card">
+            <div class="card-icon">📱</div>
+            <h4>Maquette = app livrée</h4>
+            <p>✓ Identique au pixel près.</p>
           </div>
         </div>
       </div>
@@ -1651,7 +1693,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <img src="logo-horizontal.png" alt="Studio Digital Oceane" class="footer-logo">
+        <img src="logo-oceane.png" alt="Studio Digital Oceane" class="footer-logo">
         
         <div class="footer-links">
           <a href="#realisations">Réalisations</a>
@@ -1683,7 +1725,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       
       // ==========================================
-      // Fonction 1 : Horloge Dakar (GMT/UTC+0) avec espaces
+      // Fonction 1 : Horloge Dakar (GMT/UTC+0)
       // ==========================================
       function updateDakarTime() {
         const now = new Date();
@@ -1700,10 +1742,10 @@
       setInterval(updateDakarTime, 10000);
 
       // ==========================================
-      // Fonction 2 : Carrousel Tablette avec animation 3D
+      // Fonction 2 : Carrousel Tablette
       // ==========================================
       const slides = [
-        { num: "01 / 10", type: "Identité officielle", name: "Studio Digital Oceane", img: "Logo.png" },
+        { num: "01 / 10", type: "Identité officielle", name: "Studio Digital Oceane", img: "logo-oceane.png" },
         { num: "02 / 10", type: "Site officiel en ligne", name: "Noir Éclat Marketplace", img: "noir-eclat.png.jpeg" },
         { num: "03 / 10", type: "Site officiel en ligne", name: "Oceane Guides", img: "oceane-guides.png.jpeg" },
         { num: "04 / 10", type: "Démonstration interactive", name: "Belle & Radieuse Institut", img: "demo-salon.png.jpeg" },
@@ -1726,23 +1768,13 @@
       function updateSlide(index) {
         if (!slideImage) return;
         
-        // Animation de sortie
-        slideImage.classList.remove('slide-enter');
-        slideImage.classList.add('slide-exit');
-        
-        setTimeout(() => {
-          currentSlide = index;
-          if (slideCounter) slideCounter.textContent = slides[currentSlide].num;
-          if (slideType) slideType.textContent = slides[currentSlide].type;
-          if (slideImage) {
-            slideImage.src = slides[currentSlide].img;
-            slideImage.alt = slides[currentSlide].name;
-          }
-          
-          // Animation d'entrée
-          slideImage.classList.remove('slide-exit');
-          slideImage.classList.add('slide-enter');
-        }, 500);
+        currentSlide = index;
+        if (slideCounter) slideCounter.textContent = slides[currentSlide].num;
+        if (slideType) slideType.textContent = slides[currentSlide].type;
+        if (slideImage) {
+          slideImage.src = slides[currentSlide].img;
+          slideImage.alt = slides[currentSlide].name;
+        }
       }
 
       function nextSlide() {
@@ -1777,7 +1809,7 @@
       slideInterval = setInterval(nextSlide, 3000);
 
       // ==========================================
-      // Fonction 3 : Conversation WhatsApp en boucle automatique
+      // Fonction 3 : Conversation WhatsApp en boucle
       // ==========================================
       const waBody = document.getElementById('wa-body');
       const waTyping = document.getElementById('wa-typing');
@@ -1792,20 +1824,13 @@
       ];
 
       let currentMsgIndex = 0;
-      let waInterval;
 
       function addMessage(msg) {
         const msgDiv = document.createElement('div');
         msgDiv.className = `wa-msg ${msg.type}`;
         msgDiv.innerHTML = `<p>${msg.text}</p><span class="wa-time">${msg.time}</span>`;
         waBody.insertBefore(msgDiv, waTyping);
-        
-        // Scroll vers le bas
         waBody.scrollTop = waBody.scrollHeight;
-        
-        setTimeout(() => {
-          msgDiv.classList.add('visible');
-        }, 50);
       }
 
       function showTyping() {
@@ -1824,7 +1849,6 @@
         
         function nextMessage() {
           if (currentMsgIndex >= conversation.length) {
-            // Pause de 3 secondes puis recommencer
             setTimeout(() => {
               playConversation();
             }, 3000);
@@ -1837,8 +1861,6 @@
             hideTyping();
             addMessage(conversation[currentMsgIndex]);
             currentMsgIndex++;
-            
-            // Prochain message dans 2,2 secondes
             setTimeout(nextMessage, 2200);
           }, 1000);
         }
