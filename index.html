@@ -201,12 +201,27 @@
       justify-content: space-between;
     }
 
-    /* CORRECTION 1 : Logo horizontal agrandi et imposant */
+    /* AJUSTEMENT 1 & 5 : Logo horizontal avec texte en dessous */
+    .logo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
     .logo-img {
-      height: 82px;
+      height: 44px;
       width: auto;
-      max-width: 340px;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .logo-subtitle {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: #9E7B34;
+      text-transform: uppercase;
+      margin-top: 2px;
     }
 
     .desktop-nav {
@@ -471,15 +486,28 @@
       width: 100%;
       background: #f5f5f5;
       padding: 1rem;
+      position: relative;
     }
 
+    /* AJUSTEMENT 4 : Animation 3D fluide pour la tablette */
     .tablet-image-container img {
       margin: 0 auto;
       display: block;
       max-width: 100%;
       max-height: 360px;
       object-fit: contain;
-      transition: opacity 0.5s ease;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+      transform-style: preserve-3d;
+    }
+
+    .tablet-image-container img.slide-exit {
+      transform: rotateY(90deg);
+      opacity: 0;
+    }
+
+    .tablet-image-container img.slide-enter {
+      transform: rotateY(0deg);
+      opacity: 1;
     }
 
     /* =========================================
@@ -646,6 +674,8 @@
       flex-direction: column;
       gap: 1rem;
       min-height: 340px;
+      max-height: 400px;
+      overflow-y: auto;
       background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="%23d1c7bd" fill-opacity="0.2"><path d="M0 0h100v100H0z"/></g></svg>');
       position: relative;
     }
@@ -719,25 +749,6 @@
     @keyframes typing-dot {
       0%, 80%, 100% { transform: scale(0); }
       40% { transform: scale(1); }
-    }
-
-    .wa-replay-btn {
-      display: none;
-      margin: 1rem auto 0;
-      background: rgba(255,255,255,0.8);
-      border: 1px solid var(--gold-champagne);
-      color: var(--burgundy-deep);
-      padding: 0.5rem 1rem;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .wa-replay-btn:hover {
-      background: var(--gold-champagne);
-      color: var(--card-white);
     }
 
     .methode-cards {
@@ -1216,9 +1227,10 @@
   <!-- HEADER -->
   <header class="header">
     <div class="container header-container">
-      <a href="#" class="logo">
+      <div class="logo-wrapper">
         <img src="logo-horizontal.png" alt="Studio Digital Oceane" class="logo-img">
-      </a>
+        <span class="logo-subtitle">DEZA LAGUETTE • STUDIO DIGITAL</span>
+      </div>
       
       <nav class="desktop-nav">
         <a href="#realisations">Réalisations</a>
@@ -1241,7 +1253,7 @@
     <button class="close-menu-btn" id="closeMenuBtn" aria-label="Fermer le menu">✕</button>
     
     <div class="drawer-time">
-      <span class="pulse-dot"></span> Disponible • il est <span class="dakar-time">--:--</span> à Dakar
+      <span class="pulse-dot"></span> <span class="dakar-time">Il est --:-- à Dakar</span>
     </div>
 
     <nav class="drawer-nav">
@@ -1296,7 +1308,7 @@
                 </div>
               </div>
               <div class="tablet-image-container">
-                <img id="slide-image" src="Logo.png" alt="Aperçu du projet">
+                <img id="slide-image" src="Logo.png" alt="Aperçu du projet" class="slide-enter">
               </div>
             </div>
           </div>
@@ -1455,24 +1467,6 @@
             <div class="wa-typing" id="wa-typing">
               <span></span><span></span><span></span>
             </div>
-            
-            <div class="wa-msg received">
-              <p>Bonjour ! Comment se déroule la création de mon application ?</p>
-              <span class="wa-time">09:41</span>
-            </div>
-            <div class="wa-msg sent">
-              <p>Nous avançons ensemble, étape par étape. Voici comment je sécurise votre projet :</p>
-              <p style="margin-top: 0.5rem;">✓ 01 Un seul interlocuteur du début à la fin<br>
-                 ✓ 02 Un cadre écrit clair avant de démarrer<br>
-                 ✓ 03 Des aperçus testables en direct sur votre téléphone</p>
-              <span class="wa-time">09:42 ✓✓</span>
-            </div>
-            <div class="wa-msg received">
-              <p>Parfait, je sais où nous allons. Merci !</p>
-              <span class="wa-time">09:44</span>
-            </div>
-
-            <button class="wa-replay-btn" id="wa-replay">Rejouer l'échange ↻</button>
           </div>
         </div>
 
@@ -1627,7 +1621,7 @@
 
         <div>
           <div class="contact-live-badge">
-            <span class="pulse-dot"></span> Il est <span class="dakar-time">--:--</span> à Dakar • Réponse rapide
+            <span class="pulse-dot"></span> <span class="dakar-time">Il est --:-- à Dakar</span> • Réponse rapide
           </div>
           
           <div class="contact-cards">
@@ -1685,31 +1679,28 @@
     </div>
   </footer>
 
-  <!-- CORRECTION 2 : Bloc JavaScript complet, non coupé et fonctionnel -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       
       // ==========================================
-      // Fonction 1 : Horloge Dakar (GMT/UTC+0)
+      // Fonction 1 : Horloge Dakar (GMT/UTC+0) avec espaces
       // ==========================================
       function updateDakarTime() {
         const now = new Date();
-        const hours = String(now.getUTCHours()).padStart(2, '0');
-        const minutes = String(now.getUTCMinutes()).padStart(2, '0');
-        const timeString = `${hours}:${minutes}`;
+        const h = String(now.getUTCHours()).padStart(2, '0');
+        const m = String(now.getUTCMinutes()).padStart(2, '0');
+        const timeString = 'Il est ' + h + ':' + m + ' à Dakar';
         
         document.querySelectorAll('.dakar-time').forEach(el => {
           el.textContent = timeString;
         });
       }
 
-      // Met à jour immédiatement (remplace --:-- dès la première milliseconde)
       updateDakarTime();
-      // Met à jour toutes les 10 secondes
       setInterval(updateDakarTime, 10000);
 
       // ==========================================
-      // Fonction 2 : Carrousel Tablette Samsung
+      // Fonction 2 : Carrousel Tablette avec animation 3D
       // ==========================================
       const slides = [
         { num: "01 / 10", type: "Identité officielle", name: "Studio Digital Oceane", img: "Logo.png" },
@@ -1733,19 +1724,25 @@
       let slideInterval;
 
       function updateSlide(index) {
-        if (slideImage) {
-          slideImage.style.opacity = '0';
-          setTimeout(() => {
-            currentSlide = index;
-            if (slideCounter) slideCounter.textContent = slides[currentSlide].num;
-            if (slideType) slideType.textContent = slides[currentSlide].type;
-            if (slideImage) {
-              slideImage.src = slides[currentSlide].img;
-              slideImage.alt = slides[currentSlide].name;
-            }
-            if (slideImage) slideImage.style.opacity = '1';
-          }, 200);
-        }
+        if (!slideImage) return;
+        
+        // Animation de sortie
+        slideImage.classList.remove('slide-enter');
+        slideImage.classList.add('slide-exit');
+        
+        setTimeout(() => {
+          currentSlide = index;
+          if (slideCounter) slideCounter.textContent = slides[currentSlide].num;
+          if (slideType) slideType.textContent = slides[currentSlide].type;
+          if (slideImage) {
+            slideImage.src = slides[currentSlide].img;
+            slideImage.alt = slides[currentSlide].name;
+          }
+          
+          // Animation d'entrée
+          slideImage.classList.remove('slide-exit');
+          slideImage.classList.add('slide-enter');
+        }, 500);
       }
 
       function nextSlide() {
@@ -1774,55 +1771,82 @@
 
       function resetInterval() {
         clearInterval(slideInterval);
-        slideInterval = setInterval(nextSlide, 3500);
+        slideInterval = setInterval(nextSlide, 3000);
       }
 
-      // Démarrer le carrousel automatiquement toutes les 3,5 secondes
-      slideInterval = setInterval(nextSlide, 3500);
+      slideInterval = setInterval(nextSlide, 3000);
 
       // ==========================================
-      // Fonction 3 : Conversation WhatsApp animée
+      // Fonction 3 : Conversation WhatsApp en boucle automatique
       // ==========================================
+      const waBody = document.getElementById('wa-body');
       const waTyping = document.getElementById('wa-typing');
-      const waMsgs = document.querySelectorAll('.wa-msg');
-      const waReplayBtn = document.getElementById('wa-replay');
+      
+      const conversation = [
+        { type: 'received', text: 'Bonjour Oceane ! 👋', time: '09:41' },
+        { type: 'sent', text: 'Bonjour ! Bienvenue 😊 Comment puis-je vous aider aujourd\'hui ?', time: '09:41' },
+        { type: 'received', text: 'Je voudrais créer une application mobile pour mon activité, mais je ne sais pas comment ça se passe.', time: '09:42' },
+        { type: 'sent', text: 'Avec plaisir ! Nous avançons ensemble étape par étape :<br>✓ 01. Un seul interlocuteur (moi-même) du début à la fin<br>✓ 02. Un cadre écrit clair (fonctionnalités, délais, budget) avant de lancer<br>✓ 03. Des aperçus testables en direct sur votre téléphone', time: '09:42' },
+        { type: 'received', text: 'C\'est rassurant et très clair ! On peut démarrer cette semaine ?', time: '09:43' },
+        { type: 'sent', text: 'Tout à fait ! Cliquez sur WhatsApp et parlons de votre projet 🚀', time: '09:43' }
+      ];
 
-      function playWhatsAppAnimation() {
-        if (!waTyping || waMsgs.length === 0 || !waReplayBtn) return;
+      let currentMsgIndex = 0;
+      let waInterval;
 
-        // Reset
-        waMsgs.forEach(msg => msg.classList.remove('visible'));
-        waReplayBtn.style.display = 'none';
-
-        // Afficher le premier message immédiatement (écran jamais blanc)
-        waMsgs[0].classList.add('visible');
-
-        // Enchaîner avec le typing et les messages suivants toutes les ~1,8s
+      function addMessage(msg) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `wa-msg ${msg.type}`;
+        msgDiv.innerHTML = `<p>${msg.text}</p><span class="wa-time">${msg.time}</span>`;
+        waBody.insertBefore(msgDiv, waTyping);
+        
+        // Scroll vers le bas
+        waBody.scrollTop = waBody.scrollHeight;
+        
         setTimeout(() => {
-          waTyping.classList.add('active');
-          setTimeout(() => {
-            waTyping.classList.remove('active');
-            waMsgs[1].classList.add('visible');
+          msgDiv.classList.add('visible');
+        }, 50);
+      }
 
+      function showTyping() {
+        waTyping.classList.add('active');
+        waBody.scrollTop = waBody.scrollHeight;
+      }
+
+      function hideTyping() {
+        waTyping.classList.remove('active');
+      }
+
+      function playConversation() {
+        currentMsgIndex = 0;
+        waBody.innerHTML = '';
+        waBody.appendChild(waTyping);
+        
+        function nextMessage() {
+          if (currentMsgIndex >= conversation.length) {
+            // Pause de 3 secondes puis recommencer
             setTimeout(() => {
-              waTyping.classList.add('active');
-              setTimeout(() => {
-                waTyping.classList.remove('active');
-                waMsgs[2].classList.add('visible');
-                waReplayBtn.style.display = 'block'; // Afficher le bouton rejouer
-              }, 1000);
-            }, 1800);
+              playConversation();
+            }, 3000);
+            return;
+          }
+
+          showTyping();
+          
+          setTimeout(() => {
+            hideTyping();
+            addMessage(conversation[currentMsgIndex]);
+            currentMsgIndex++;
+            
+            // Prochain message dans 2,2 secondes
+            setTimeout(nextMessage, 2200);
           }, 1000);
-        }, 1800);
+        }
+        
+        nextMessage();
       }
 
-      // Lancer l'animation immédiatement au chargement
-      playWhatsAppAnimation();
-
-      // Bouton rejouer
-      if (waReplayBtn) {
-        waReplayBtn.addEventListener('click', playWhatsAppAnimation);
-      }
+      playConversation();
 
       // ==========================================
       // Menu Mobile
