@@ -193,7 +193,6 @@
       z-index: 900;
       border-bottom: 1px solid rgba(109, 26, 54, 0.08);
       padding: 0.8rem 0;
-      /* RETOUCHE 1 : Hauteur augmentée */
       min-height: 105px;
     }
 
@@ -203,7 +202,6 @@
       justify-content: space-between;
     }
 
-    /* RETOUCHE 1 : Logo agrandi avec scale */
     .logo-img {
       height: 88px;
       width: auto;
@@ -661,7 +659,6 @@
       background-color: var(--card-white);
     }
 
-    /* RETOUCHE 2 : Espacement réduit et centré */
     .methode-layout {
       display: grid;
       grid-template-columns: 1fr 1.2fr 1fr;
@@ -775,7 +772,6 @@
       color: #6D1A36;
     }
 
-    /* RETOUCHE 2 : Forme de bulle de conversation */
     .methode-cards-left .methode-floating-card {
       border-radius: 22px 22px 22px 4px;
     }
@@ -990,21 +986,23 @@
       border-top: 4px solid var(--burgundy-chic);
       background: linear-gradient(to bottom, #fdfbf7, var(--card-white));
       position: relative;
-      overflow: visible;
     }
 
+    /* CORRECTION 1 : Badge en flux normal, pas en absolute */
     .formule-card .badge-popular {
-      position: absolute;
-      top: 16px;
-      right: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      position: static;
       background: var(--gold-champagne);
       color: var(--burgundy-deep);
-      font-size: 11px;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 0.3rem 0.8rem;
       border-radius: 50px;
+      margin-bottom: 12px;
       text-transform: uppercase;
-      z-index: 10;
+      letter-spacing: 0.5px;
     }
 
     .formule-card ul {
@@ -1254,7 +1252,6 @@
         display: block;
       }
 
-      /* RETOUCHE 1 : Logo mobile */
       .logo-img {
         height: 58px;
         max-width: 230px;
@@ -1993,7 +1990,7 @@
       playConversation();
 
       // ==========================================
-      // Menu Mobile
+      // Menu Mobile avec navigation fluide
       // ==========================================
       const menuBtn = document.getElementById('menuBtn');
       const closeMenuBtn = document.getElementById('closeMenuBtn');
@@ -2013,8 +2010,23 @@
       if (menuBtn) menuBtn.addEventListener('click', openMenu);
       if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
 
+      // CORRECTION 2 : Navigation fluide avec scrollIntoView
       drawerLinks.forEach(link => {
-        link.addEventListener('click', closeMenu);
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          
+          // Fermer le menu
+          closeMenu();
+          
+          // Défiler en douceur vers la section
+          if (targetSection) {
+            setTimeout(() => {
+              targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+          }
+        });
       });
 
       // ==========================================
