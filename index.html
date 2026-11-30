@@ -201,13 +201,11 @@
       justify-content: space-between;
     }
 
-    /* AJUSTEMENT 2 : Logo horizontal agrandi */
+    /* CORRECTION 1 : Logo horizontal agrandi et imposant */
     .logo-img {
-      height: 68px;
+      height: 82px;
       width: auto;
-      max-width: 290px;
-      transform: scale(1.18);
-      transform-origin: left center;
+      max-width: 340px;
       object-fit: contain;
     }
 
@@ -464,7 +462,6 @@
       opacity: 1;
     }
 
-    /* AJUSTEMENT 1 : Centrage parfait de l'image tablette */
     .tablet-image-container {
       aspect-ratio: 1/1;
       max-height: 360px;
@@ -692,7 +689,6 @@
       margin-top: 0.4rem;
     }
 
-    /* Animation "en train d'écrire" */
     .wa-typing {
       display: none;
       align-self: flex-start;
@@ -848,7 +844,6 @@
       padding: 2rem;
     }
 
-    /* AJUSTEMENT 4 : Badge lisible sans coupure */
     .formule-card.featured {
       border-top: 4px solid var(--burgundy-chic);
       background: linear-gradient(to bottom, #fdfbf7, var(--card-white));
@@ -1091,7 +1086,6 @@
     /* =========================================
        ANIMATIONS & RESPONSIVE
        ========================================= */
-    /* AJUSTEMENT 3 : Point vert clignotant */
     @keyframes pulse-green {
       0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
       70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
@@ -1247,7 +1241,6 @@
     <button class="close-menu-btn" id="closeMenuBtn" aria-label="Fermer le menu">✕</button>
     
     <div class="drawer-time">
-      <!-- AJUSTEMENT 3 : Point vert pulsant -->
       <span class="pulse-dot"></span> Disponible • il est <span class="dakar-time">--:--</span> à Dakar
     </div>
 
@@ -1459,12 +1452,10 @@
             </div>
           </div>
           <div class="wa-body" id="wa-body">
-            <!-- Indicateur de frappe -->
             <div class="wa-typing" id="wa-typing">
               <span></span><span></span><span></span>
             </div>
             
-            <!-- Messages -->
             <div class="wa-msg received">
               <p>Bonjour ! Comment se déroule la création de mon application ?</p>
               <span class="wa-time">09:41</span>
@@ -1481,7 +1472,6 @@
               <span class="wa-time">09:44</span>
             </div>
 
-            <!-- Bouton rejouer -->
             <button class="wa-replay-btn" id="wa-replay">Rejouer l'échange ↻</button>
           </div>
         </div>
@@ -1637,7 +1627,6 @@
 
         <div>
           <div class="contact-live-badge">
-            <!-- AJUSTEMENT 3 : Point vert pulsant -->
             <span class="pulse-dot"></span> Il est <span class="dakar-time">--:--</span> à Dakar • Réponse rapide
           </div>
           
@@ -1696,154 +1685,187 @@
     </div>
   </footer>
 
-  <!-- JAVASCRIPT -->
+  <!-- CORRECTION 2 : Bloc JavaScript complet, non coupé et fonctionnel -->
   <script>
-    // Mobile Menu Toggle
-    const menuBtn = document.getElementById('menuBtn');
-    const closeMenuBtn = document.getElementById('closeMenuBtn');
-    const mobileDrawer = document.getElementById('mobileDrawer');
-    const drawerLinks = document.querySelectorAll('.drawer-link');
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // ==========================================
+      // Fonction 1 : Horloge Dakar (GMT/UTC+0)
+      // ==========================================
+      function updateDakarTime() {
+        const now = new Date();
+        const hours = String(now.getUTCHours()).padStart(2, '0');
+        const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+        const timeString = `${hours}:${minutes}`;
+        
+        document.querySelectorAll('.dakar-time').forEach(el => {
+          el.textContent = timeString;
+        });
+      }
 
-    function openMenu() {
-      mobileDrawer.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
+      // Met à jour immédiatement (remplace --:-- dès la première milliseconde)
+      updateDakarTime();
+      // Met à jour toutes les 10 secondes
+      setInterval(updateDakarTime, 10000);
 
-    function closeMenu() {
-      mobileDrawer.classList.remove('active');
-      document.body.style.overflow = '';
-    }
+      // ==========================================
+      // Fonction 2 : Carrousel Tablette Samsung
+      // ==========================================
+      const slides = [
+        { num: "01 / 10", type: "Identité officielle", name: "Studio Digital Oceane", img: "Logo.png" },
+        { num: "02 / 10", type: "Site officiel en ligne", name: "Noir Éclat Marketplace", img: "noir-eclat.png.jpeg" },
+        { num: "03 / 10", type: "Site officiel en ligne", name: "Oceane Guides", img: "oceane-guides.png.jpeg" },
+        { num: "04 / 10", type: "Démonstration interactive", name: "Belle & Radieuse Institut", img: "demo-salon.png.jpeg" },
+        { num: "05 / 10", type: "Démonstration interactive", name: "Dakar Grill & Livraison", img: "demo-resto.png.jpeg" },
+        { num: "06 / 10", type: "Démonstration interactive", name: "Quincaillerie Diop & Fils", img: "demo-caisse.png.jpeg" },
+        { num: "07 / 10", type: "Démonstration interactive", name: "Tontine Solidaires Dakar", img: "demo-tontine.png.jpeg" },
+        { num: "08 / 10", type: "Démonstration interactive", name: "Éclat Pressing Dakar", img: "demo-pressing.png.jpeg" },
+        { num: "09 / 10", type: "Démonstration interactive", name: "Teranga Immo Dakar", img: "demo-immo.png.jpeg" },
+        { num: "10 / 10", type: "Démonstration interactive", name: "Teranga Auto Location", img: "demo-auto.png.jpeg" }
+      ];
 
-    menuBtn.addEventListener('click', openMenu);
-    closeMenuBtn.addEventListener('click', closeMenu);
+      let currentSlide = 0;
+      const slideCounter = document.getElementById('slide-counter');
+      const slideType = document.getElementById('slide-type');
+      const slideImage = document.getElementById('slide-image');
+      const prevBtn = document.getElementById('prev-slide');
+      const nextBtn = document.getElementById('next-slide');
+      let slideInterval;
 
-    drawerLinks.forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
+      function updateSlide(index) {
+        if (slideImage) {
+          slideImage.style.opacity = '0';
+          setTimeout(() => {
+            currentSlide = index;
+            if (slideCounter) slideCounter.textContent = slides[currentSlide].num;
+            if (slideType) slideType.textContent = slides[currentSlide].type;
+            if (slideImage) {
+              slideImage.src = slides[currentSlide].img;
+              slideImage.alt = slides[currentSlide].name;
+            }
+            if (slideImage) slideImage.style.opacity = '1';
+          }, 200);
+        }
+      }
 
-    // Live Dakar Time (UTC+0)
-    function updateDakarTime() {
-      const now = new Date();
-      const timeString = now.toLocaleTimeString('fr-FR', { 
-        timeZone: 'Africa/Dakar', 
-        hour: '2-digit', 
-        minute: '2-digit' 
-      });
-      document.querySelectorAll('.dakar-time').forEach(el => {
-        el.textContent = timeString;
-      });
-    }
+      function nextSlide() {
+        let next = (currentSlide + 1) % slides.length;
+        updateSlide(next);
+      }
 
-    updateDakarTime();
-    setInterval(updateDakarTime, 30000);
+      function prevSlide() {
+        let prev = (currentSlide - 1 + slides.length) % slides.length;
+        updateSlide(prev);
+      }
 
-    // Tablet Carousel
-    const slides = [
-      { num: "01 / 10", type: "Identité officielle", name: "Studio Digital Oceane", img: "Logo.png" },
-      { num: "02 / 10", type: "Site officiel en ligne", name: "Noir Éclat Marketplace", img: "noir-eclat.png.jpeg" },
-      { num: "03 / 10", type: "Site officiel en ligne", name: "Oceane Guides", img: "oceane-guides.png.jpeg" },
-      { num: "04 / 10", type: "Démonstration interactive", name: "Belle & Radieuse Institut", img: "demo-salon.png.jpeg" },
-      { num: "05 / 10", type: "Démonstration interactive", name: "Dakar Grill & Livraison", img: "demo-resto.png.jpeg" },
-      { num: "06 / 10", type: "Démonstration interactive", name: "Quincaillerie Diop & Fils", img: "demo-caisse.png.jpeg" },
-      { num: "07 / 10", type: "Démonstration interactive", name: "Tontine Solidaires Dakar", img: "demo-tontine.png.jpeg" },
-      { num: "08 / 10", type: "Démonstration interactive", name: "Éclat Pressing Dakar", img: "demo-pressing.png.jpeg" },
-      { num: "09 / 10", type: "Démonstration interactive", name: "Teranga Immo Dakar", img: "demo-immo.png.jpeg" },
-      { num: "10 / 10", type: "Démonstration interactive", name: "Teranga Auto Location", img: "demo-auto.png.jpeg" }
-    ];
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          nextSlide();
+          resetInterval();
+        });
+      }
 
-    let currentSlide = 0;
-    const slideCounter = document.getElementById('slide-counter');
-    const slideType = document.getElementById('slide-type');
-    const slideImage = document.getElementById('slide-image');
-    const prevBtn = document.getElementById('prev-slide');
-    const nextBtn = document.getElementById('next-slide');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          prevSlide();
+          resetInterval();
+        });
+      }
 
-    function updateSlide(index) {
-      slideImage.style.opacity = '0';
-      setTimeout(() => {
-        currentSlide = index;
-        slideCounter.textContent = slides[currentSlide].num;
-        slideType.textContent = slides[currentSlide].type;
-        slideImage.src = slides[currentSlide].img;
-        slideImage.alt = slides[currentSlide].name;
-        slideImage.style.opacity = '1';
-      }, 200);
-    }
+      function resetInterval() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(nextSlide, 3500);
+      }
 
-    function nextSlide() {
-      let next = (currentSlide + 1) % slides.length;
-      updateSlide(next);
-    }
-
-    function prevSlide() {
-      let prev = (currentSlide - 1 + slides.length) % slides.length;
-      updateSlide(prev);
-    }
-
-    nextBtn.addEventListener('click', () => {
-      nextSlide();
-      resetInterval();
-    });
-
-    prevBtn.addEventListener('click', () => {
-      prevSlide();
-      resetInterval();
-    });
-
-    let slideInterval = setInterval(nextSlide, 3500);
-
-    function resetInterval() {
-      clearInterval(slideInterval);
+      // Démarrer le carrousel automatiquement toutes les 3,5 secondes
       slideInterval = setInterval(nextSlide, 3500);
-    }
 
-    // FAQ Accordion
-    const faqItems = document.querySelectorAll('.faq-item');
-    faqItems.forEach(item => {
-      const question = item.querySelector('.faq-question');
-      question.addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
-        faqItems.forEach(i => i.classList.remove('active'));
-        if (!isActive) {
-          item.classList.add('active');
+      // ==========================================
+      // Fonction 3 : Conversation WhatsApp animée
+      // ==========================================
+      const waTyping = document.getElementById('wa-typing');
+      const waMsgs = document.querySelectorAll('.wa-msg');
+      const waReplayBtn = document.getElementById('wa-replay');
+
+      function playWhatsAppAnimation() {
+        if (!waTyping || waMsgs.length === 0 || !waReplayBtn) return;
+
+        // Reset
+        waMsgs.forEach(msg => msg.classList.remove('visible'));
+        waReplayBtn.style.display = 'none';
+
+        // Afficher le premier message immédiatement (écran jamais blanc)
+        waMsgs[0].classList.add('visible');
+
+        // Enchaîner avec le typing et les messages suivants toutes les ~1,8s
+        setTimeout(() => {
+          waTyping.classList.add('active');
+          setTimeout(() => {
+            waTyping.classList.remove('active');
+            waMsgs[1].classList.add('visible');
+
+            setTimeout(() => {
+              waTyping.classList.add('active');
+              setTimeout(() => {
+                waTyping.classList.remove('active');
+                waMsgs[2].classList.add('visible');
+                waReplayBtn.style.display = 'block'; // Afficher le bouton rejouer
+              }, 1000);
+            }, 1800);
+          }, 1000);
+        }, 1800);
+      }
+
+      // Lancer l'animation immédiatement au chargement
+      playWhatsAppAnimation();
+
+      // Bouton rejouer
+      if (waReplayBtn) {
+        waReplayBtn.addEventListener('click', playWhatsAppAnimation);
+      }
+
+      // ==========================================
+      // Menu Mobile
+      // ==========================================
+      const menuBtn = document.getElementById('menuBtn');
+      const closeMenuBtn = document.getElementById('closeMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerLinks = document.querySelectorAll('.drawer-link');
+
+      function openMenu() {
+        if (mobileDrawer) mobileDrawer.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        if (mobileDrawer) mobileDrawer.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (menuBtn) menuBtn.addEventListener('click', openMenu);
+      if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+
+      drawerLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // ==========================================
+      // FAQ Accordion
+      // ==========================================
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        if (question) {
+          question.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            faqItems.forEach(i => i.classList.remove('active'));
+            if (!isActive) {
+              item.classList.add('active');
+            }
+          });
         }
       });
     });
-
-    // AJUSTEMENT 5 : Animation WhatsApp dynamique
-    function playWhatsAppAnimation() {
-      const typing = document.getElementById('wa-typing');
-      const msgs = document.querySelectorAll('.wa-msg');
-      const replayBtn = document.getElementById('wa-replay');
-
-      // Reset
-      msgs.forEach(msg => msg.classList.remove('visible'));
-      typing.classList.add('active');
-      replayBtn.style.display = 'none';
-
-      // Séquence d'animation
-      setTimeout(() => {
-        typing.classList.remove('active');
-        msgs[0].classList.add('visible'); // Message 1
-
-        setTimeout(() => {
-          typing.classList.add('active');
-          setTimeout(() => {
-            typing.classList.remove('active');
-            msgs[1].classList.add('visible'); // Message 2
-
-            setTimeout(() => {
-              typing.classList.add('active');
-              setTimeout(() =>
-</think>
-
-Oui, j'ai bien pris en compte l'intégralité de votre fichier `index.html` actuel et toutes vos consignes. 
-
-Voici le code complet mis à jour avec **uniquement** les 5 ajustements précis demandés, sans altérer le reste de votre structure :
-
-1. **Centrage parfait de l'image tablette** : Le conteneur utilise désormais `display: flex; justify-content: center; align-items: center;` et l'image a `margin: 0 auto; display: block; max-width: 100%; max-height: 360px; object-fit: contain;`.
-2. **Logo horizontal agrandi** : Hauteur passée à `68px`, `max-width: 290px`, avec `transform: scale(1.18); transform-origin: left center;`.
-3. **Point vert clignotant** : Ajout d'une animation `@keyframes pulse-green` avec la couleur `#22C55E` appliquée via la classe `.pulse-dot` à côté de l'heure de Dakar (dans le menu mobile et la section Contact).
-4. **Badge "LA PLUS CHOISIE" lisible** : La carte `.formule-card.featured` a maintenant `overflow: visible;` et le badge est positionné à `top: 16px; right: 20px;` avec le padding et la taille de police exacts demandés pour qu'il ne soit plus jamais coupé.
-5. **Animation WhatsApp dynamique** : Ajout d'un indicateur "en train d'écrire" avec 3 points animés, d'une apparition séquentielle fluide des bulles de message, et d'un bouton discret "Rejouer l'échange ↻" en bas du téléphone, le tout piloté par JavaScript au défilement de la section.
-
+  </script>
+</body>
+</html>
